@@ -1,6 +1,9 @@
+
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -14,6 +17,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
+
     --background: #0a0a0a;
     --foreground: #ededed;
   }
@@ -23,4 +28,21 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * Mantém o menu nativo dos selects em modo claro,
+ * inclusive quando a aplicação utiliza tema escuro.
+ *
+ * O campo fechado continua recebendo suas cores
+ * pelas classes do Tailwind.
+ */
+select {
+  color-scheme: light;
+}
+
+/* Contraste das opções do menu suspenso. */
+select option {
+  background-color: #ffffff;
+  color: #171717;
 }
