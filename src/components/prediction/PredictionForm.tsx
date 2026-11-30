@@ -3,6 +3,7 @@
 
 import { useState, type FormEvent } from "react";
 
+import { PredictionResult } from "@/components/prediction/PredictionResult";
 import { useChurnPrediction } from "@/hooks/useChurnPrediction";
 import type { PredictRequest } from "@/types/prediction";
 
@@ -357,26 +358,7 @@ export function PredictionForm() {
           </p>
         )}
 
-        {prediction && (
-          <section
-            aria-live="polite"
-            className="rounded-xl border border-gray-200 p-6 dark:border-gray-700"
-          >
-            <h2 className="text-lg font-semibold">Resultado da previsão</h2>
-            <p className="mt-3">
-              Probabilidade de cancelamento:{" "}
-              <strong>{(prediction.churn_probability * 100).toFixed(2)}%</strong>
-            </p>
-            <p className="mt-2">
-              Classificação:{" "}
-              <strong>
-                {prediction.churn_prediction === 1
-                  ? "Maior risco de cancelamento"
-                  : "Menor risco de cancelamento"}
-              </strong>
-            </p>
-          </section>
-        )}
+        {prediction && <PredictionResult prediction={prediction} />}
 
         <div className="flex flex-wrap gap-3">
           <button
